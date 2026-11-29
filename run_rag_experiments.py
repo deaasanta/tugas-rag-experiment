@@ -136,14 +136,23 @@ def start_server() -> subprocess.Popen:
 
 
 def stop_server(proc: subprocess.Popen):
-    proc.terminate()
+    if sys.platform == "win32":
+        # python.exe di venv Windows menjalankan interpreter asli sebagai proses anak;
+        # terminate() hanya mematikan induknya, jadi matikan seluruh pohon proses.
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        proc.terminate()
     try:
         proc.wait(timeout=20)
     except subprocess.TimeoutExpired:
         proc.kill()
         proc.wait()
     proc._log.close()
-    time.sleep(1)                           # beri waktu lock qdrant_data dilepas (penting di Windows)
+    deadline = time.time() + 30             # pastikan port 8000 benar-benar bebas
+    while server_up() and time.time() < deadline:
+        time.sleep(1)
+    time.sleep(2)                           # beri waktu lock qdrant_data dilepas (penting di Windows)
 
 
 def reset_qdrant():

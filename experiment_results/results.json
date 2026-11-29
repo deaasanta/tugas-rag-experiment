@@ -1,0 +1,840 @@
+{
+  "baseline_ingest": {
+    "source": "materi_pdina.pdf",
+    "pages_read": 8,
+    "chunks_stored": 79
+  },
+  "E1": {
+    "title": "Experiment 1 - Temperature",
+    "param": "temperature",
+    "runs": [
+      {
+        "params": {
+          "temperature": 0.0,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": null,
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "Nilai‑nilai yang dipilih adalah  \n\n* **Threshold τ = 0,5** – dipilih dari hasil log‑loss prediksi DINA pada data held‑out. Nilai terbaik mentah adalah τ = 0,65, tetapi seluruh rentang τ ∈ [0,45 ; 0,70] berada dalam satu standard error dari nilai terbaik; maka dipilih nilai netral 0,5 dengan aturan “one‑standard‑error” ke arah 0,5【materi_pdina.pdf | Page 4】.  \n\n* **n_min = 5** – dipilih sebagai bukti minimum yang diperlukan. Pada prosedur split‑half (respons tiap siswa dibagi dua secara acak) konsistensi dihitung untuk tiap nilai n; nilai terkecil yang memberi konsistensi ≥ 0,85 adalah n = 5 (konsistensi = 0,857)【materi_pdina.pdf | Page 4】.  \n\nJadi, τ dipilih lewat analisis log‑loss dengan aturan satu standar error, sedangkan n_min dipilih lewat uji konsistensi split‑half, mengambil nilai terkecil yang memenuhi ambang konsistensi 0,85.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250881
+                  }
+                ]
+              },
+              {
+                "answer": "Nilai‑nilai yang dipilih adalah  \n\n- **Threshold τ = 0,5** – dipilih dari hasil log‑loss prediksi DINA pada data held‑out. Nilai mentah terbaik adalah τ = 0,65, tetapi semua nilai τ dalam rentang [0,45 – 0,70] berada dalam satu standar error dari nilai terbaik, sehingga dipilih nilai netral 0,5 dengan aturan *one‑standard‑error* ke arah 0,5【materi_pdina.pdf | Page 4】.  \n\n- **n_min = 5** – dipilih sebagai bukti minimum yang diperlukan. Pada prosedur split‑half (respons tiap siswa dibagi dua secara acak) konsistensi dihitung untuk tiap nilai n; nilai terkecil yang memberikan konsistensi ≥ 0,85 adalah n = 5【materi_pdina.pdf | Page 4】.  ",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250882
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena model ini diperkirakan dengan **variational EM**, yang menghasilkan **E‑step yang sangat kecil per siswa** dan membiarkan parameter tetap.  Hal ini membuat P‑DINA **lebih ringan, lebih transparan, dan lebih cocok untuk keputusan pendidikan**, sambil tetap memberikan kalibrasi yang jauh lebih baik (ECE 0,008 vs 0,036) dan parameter yang dapat ditafsirkan langsung (guess, slip, P(mastery))【Source: materi_pdina.pdf | Page 1】【Source: materi_pdina.pdf | Page 8】.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  }
+                ]
+              },
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena ia diperkirakan dengan **variational EM**, yang menghasilkan proses E‑step yang sangat kecil per siswa (parameter tetap) sehingga model menjadi **lebih ringan, lebih transparan, dan lebih cepat** untuk dipakai dalam keputusan pendidikan.  Selain itu, kalibrasi P‑DINA dengan variational EM terbukti jauh lebih baik (ECE 0,008 vs 0,036) dan menghasilkan parameter (guess, slip, P(mastery)) yang langsung dapat diinterpretasikan, sedangkan model EM klasik cenderung lebih berat dan kurang memberikan estimasi yang ter‑kalibrasi dengan baik【Source: materi_pdina.pdf | Page 8】【Source: materi_pdina.pdf | Page 5】.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": null,
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "Nilai yang dipilih adalah  \n\n- **Threshold τ = 0,5** – dipilih dari hasil log‑loss prediksi DINA pada data held‑out. Nilai mentah terbaik adalah τ = 0,65, tetapi semua nilai τ dalam rentang [0,45 – 0,70] berada dalam satu standar error dari nilai terbaik, sehingga dipilih nilai netral 0,5 (aturan one‑standard‑error ke arah 0,5)【Source: materi_pdina.pdf | Page: 4】.  \n\n- **n_min = 5** – dipilih sebagai bukti minimum terkecil yang menghasilkan konsistensi ≥ 0,85 pada prosedur split‑half (diagnosis terpisah pada dua set respons acak). Dari tabel konsistensi, nilai terkecil yang memenuhi ambang tersebut adalah 5【Source: materi_pdina.pdf | Page: 4】.  ",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250881
+                  }
+                ]
+              },
+              {
+                "answer": "Nilai‑nilai yang dipilih adalah  \n\n- **Threshold τ = 0,5** – dipilih dari pencarian nilai τ yang meminimalkan log‑loss pada prediksi DINA berlabel keras. Nilai mentah terbaik adalah τ = 0,65, tetapi semua nilai τ dalam rentang [0,45 – 0,70] berada dalam satu standar error dari nilai terbaik, sehingga dipilih nilai netral 0,5 dengan aturan *one‑standard‑error* ke arah 0,5【materi_pdina.pdf | Page 4】.  \n\n- **n_min = 5** – dipilih sebagai bukti minimum terkecil yang menghasilkan konsistensi diagnosis ≥ 0,85 pada prosedur split‑half (respons tiap siswa dibagi dua secara acak). Pada tabel konsistensi, nilai n = 5 memberikan konsistensi 0,857, yang pertama kali melewati ambang 0,85【materi_pdina.pdf | Page 4】.  \n\nJadi, τ dipilih lewat analisis log‑loss dengan pertimbangan satu standar error, sedangkan n_min dipilih berdasarkan konsistensi diagnostik pada data split‑half.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250882
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena ia diperkirakan dengan **variational EM** yang menghasilkan proses E‑step yang sangat kecil per siswa dan menjaga parameter tetap.  Hal ini membuat model menjadi **lebih ringan, lebih transparan, dan lebih cepat** dibandingkan dengan EM klasik yang biasanya memerlukan iterasi yang lebih berat.  Selain itu, variational EM memberikan kalibrasi yang jauh lebih baik (ECE 0,008 vs 0,036) serta parameter yang dapat ditafsirkan langsung (guess, slip, P(mastery)) —‑ keunggulan yang tidak didapatkan dari EM klasik [Source: materi_pdina.pdf | Page 1; Page 8].",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  }
+                ]
+              },
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena model ini diperkirakan dengan **variational EM**, yang menghasilkan **E‑step yang sangat kecil per siswa** sehingga model menjadi **lebih ringan, lebih transparan, dan lebih cocok untuk keputusan pendidikan**.  Selain itu, variational EM memberikan **kalibrasi yang jauh lebih baik** (ECE 0,008 vs 0,036) dan parameter yang langsung dapat diinterpretasikan (guess, slip, P(mastery) per konsep), sedangkan model EM klasik tidak memberikan keunggulan tersebut【Source: materi_pdina.pdf | Page: 1】【Source: materi_pdina.pdf | Page: 8】【Source: materi_pdina.pdf | Page: 5】.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.8,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": null,
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "**Jawaban**\n\n- **Nilai threshold τ yang dipilih:** τ = 0,5.  \n  *Cara memilih:* Nilai τ terbaik secara mentah adalah 0,65, namun semua nilai τ di antara 0,45 – 0,70 berada dalam satu standard error dari nilai terbaik. Karena itu dipilih nilai netral 0,5 dengan aturan “one‑standard‑error” ke arah 0,5. (Sumber: *materi_pdina.pdf*, hal 4)\n\n- **Nilai n_min yang dipilih:** n_min = 5.  \n  *Cara memilih:* Setiap respons siswa dibagi menjadi dua bagian secara acak, diagnosis dibuat terpisah untuk tiap bagian, lalu dihitung konsistensinya. n_min dipilih sebagai nilai terkecil yang menghasilkan konsistensi ≥ 0,85; pada tabel konsistensi, nilai 5 memberikan konsistensi 0,857 (≥ 0,85). (Sumber: *materi_pdina.pdf*, hal 4)",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250881
+                  }
+                ]
+              },
+              {
+                "answer": "**Nilai yang dipilih**\n\n- **Threshold τ = 0,5**  \n- **n_min = 5**\n\n**Cara pemilihannya**\n\n1. **Pemilihan τ**  \n   - Nilai log‑loss terbaik pada prediksi DINA berlabel keras untuk data held‑out adalah τ = 0,65.  \n   - Namun semua nilai τ dalam rentang **[0,45 – 0,70]** berada dalam satu standar error dari nilai terbaik.  \n   - Menggunakan *one‑standard‑error rule* dan mengarah ke nilai netral, dipilih **τ = 0,5**.  \n   *(Sumber: materi_pdina.pdf, halaman 4)*\n\n2. **Pemilihan n_min**  \n   - Data respons tiap siswa dibagi dua secara acak; diagnosis dibuat terpisah untuk tiap bagian dan kesepakatannya diukur.  \n   - n_min ditetapkan sebagai nilai terkecil yang memberikan konsistensi **≥ 0,85**.  \n   - Pada tabel konsistensi, n = 5 menghasilkan konsistensi 0,857 (≥ 0,85), sehingga **n_min = 5** dipilih.  \n   *(Sumber: materi_pdina.pdf, halaman 4)*  ",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250882
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena model ini menggunakan **variational EM** untuk meng‑estimate parameter dengan **prior higher‑order**.  Pendekatan variational memberi‑nya:\n\n* **Kalibrasi yang jauh lebih baik** (ECE 0,008 vs 0,036) dibandingkan model lain yang memakai EM klasik 【Source: materi_pdina.pdf | Page: 5】  \n* **Parameter yang langsung dapat ditafsirkan** (guess, slip, P(mastery) per konsep) 【Source: materi_pdina.pdf | Page: 5】  \n* **E‑step yang kecil per siswa** sehingga model menjadi ringan, transparan, dan cocok untuk keputusan pendidikan 【Source: materi_pdina.pdf | Page: 8】\n\nDengan demikian, P‑DINA dipilih karena variational EM lebih efisien dan menghasilkan estimasi yang lebih akurat serta interpretabel dibandingkan EM DINA klasik.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  }
+                ]
+              },
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena ia diestimasi dengan **variational EM**, yang menghasilkan **E‑step yang sangat kecil per siswa** dan menjaga parameter tetap.  Akibatnya model menjadi **lebih ringan, lebih transparan, dan lebih cepat** untuk dipakai dalam keputusan pendidikan, sambil memberikan **kalibrasi yang jauh lebih baik** (ECE 0,008 vs 0,036) serta parameter yang dapat ditafsirkan langsung (guess, slip, P(mastery))【Source: materi_pdina.pdf | Page 8】【Source: materi_pdina.pdf | Page 5】.  EM klasik cenderung lebih berat secara komputasi dan kurang memberikan keunggulan‑keunggulan tersebut.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "E2": {
+    "title": "Experiment 2 - TOP_K",
+    "param": "TOP_K",
+    "runs": [
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 1,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": null,
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "Nilai threshold yang dipilih adalah **τ = 0,5**.  Nilai ini dipilih dengan cara mengambil nilai terbaik mentah (τ = 0,65) dari log‑loss prediksi DINA pada respons held‑out, kemudian menerapkan *one‑standard‑error rule* ke arah nilai netral 0,5 karena seluruh rentang τ ∈ [0,45 ; 0,70] berada dalam satu standar error dari nilai terbaik.\n\nNilai **n_min** yang dipilih adalah **5**, yang ditetapkan sebagai bukti minimum.  \n\n*Source: materi_pdina.pdf, halaman 4.*",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "Jawaban tidak ditemukan dalam dokumen yang diunggah.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": null,
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "**Nilai yang dipilih**\n\n- **Threshold τ = 0,5**  \n- **n_min = 5**  \n\n**Cara pemilihannya**\n\n- **τ** dipilih dari pencarian nilai yang meminimalkan log‑loss pada prediksi DINA dengan label keras pada data respons yang ditahan. Nilai mentah terbaik adalah τ = 0,65, tetapi semua nilai τ dalam rentang **[0,45 – 0,70]** berada dalam satu standar error dari nilai terbaik. Karena itu dipilih nilai netral **τ = 0,5** dengan menggunakan aturan *one‑standard‑error* yang mengarah ke 0,5【Source: materi_pdina.pdf | Page: 4】.\n\n- **n_min** ditentukan dengan membagi respons tiap siswa menjadi dua bagian secara acak, membuat diagnosis terpisah untuk tiap bagian, lalu mengukur konsistensi di antara keduanya. Nilai n_min dipilih sebagai nilai terkecil yang menghasilkan konsistensi **≥ 0,85**. Dari tabel konsistensi per nilai n_min, nilai terkecil yang memenuhi kriteria tersebut adalah **n_min = 5**【Source: materi_pdina.pdf | Page: 4】.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250881
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena model ini diperkirakan dengan **variational EM**, bukan EM standar.  Variational EM memberikan **E‑step yang kecil per siswa** (parameter tetap) sehingga prosesnya lebih ringan, lebih transparan, dan lebih cocok untuk keputusan pendidikan.  Dengan pendekatan ini P‑DINA tetap “ringan” dan menghasilkan kalibrasi yang jauh lebih baik (ECE 0,008 vs 0,036) serta parameter yang langsung dapat ditafsirkan (guess, slip, P(mastery))【Source: materi_pdina.pdf | Page: 1】【Source: materi_pdina.pdf | Page: 8】.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 8,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": null,
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "**Nilai yang dipilih**\n\n- **Threshold τ = 0,5**  \n- **n_min = 5**\n\n**Cara pemilihannya (halaman 4, materi_pdina.pdf)**  \n\n1. **τ**: Nilai log‑loss terbaik pada data held‑out adalah τ = 0,65, tetapi seluruh rentang τ ∈ [0,45 – 0,70] berada dalam satu standar error dari nilai terbaik. Dengan menerapkan aturan *one‑standard‑error* ke arah nilai netral, dipilih τ = 0,5.  \n\n2. **n_min**: Ditentukan sebagai nilai terkecil yang menghasilkan konsistensi diagnosis ≥ 0,85 pada prosedur split‑half (respons tiap siswa dibagi dua secara acak). Pada tabel konsistensi, n = 5 memberikan konsistensi 0,857, sehingga dipilih n_min = 5.  ",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698789532461
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801887250881
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 2,
+                    "score": 0.5686207663902072
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5503223509324862
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena dipilih **variational EM** yang memberikan beberapa keunggulan praktis:\n\n* **Komputasi jauh lebih ringan** – hanya memerlukan “E‑step kecil per siswa” dengan parameter tetap, sehingga satu fitting selesai dalam ~30 detik di CPU (bandingkan dengan GPU‑intensive, jam‑hari pada model deep‑learning)【Source: materi_pdina.pdf | Page 8】.  \n* **Update tertutup** dan hanya memerlukan sekitar 44 iterasi, sehingga prosesnya lebih stabil dan dapat diprediksi【Source: materi_pdina.pdf | Page 7】.  \n* **Kalibrasi lebih baik** (ECE 0,008 vs 0,036) dan menghasilkan parameter yang langsung bermakna (guess, slip, P(mastery) per konsep) dibandingkan model kompensatori lain【Source: materi_pdina.pdf | Page 5】.  \n* Karena menggunakan prior higher‑order dan variational EM, model tetap **ringan, transparan, dan cocok untuk keputusan pendidikan**, sementara kualitasnya tetap bergantung pada Q‑matrix dan asumsi DINA【Source: materi_pdina.pdf | Page 8】.\n\nDengan demikian, P‑DINA menghindari EM klasik karena variational EM lebih efisien, memberikan estimasi yang lebih terkalibrasi, dan menghasilkan parameter yang mudah diinterpretasikan untuk aplikasi pendidikan.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.583760035694281
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378402531007
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380337875172803
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 7,
+                    "score": 0.5353218207441034
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "E3": {
+    "title": "Experiment 3 - Chunk Size",
+    "param": "CHUNK_SIZE",
+    "runs": [
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 50,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": {
+          "source": "materi_pdina.pdf",
+          "pages_read": 8,
+          "chunks_stored": 172
+        },
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "Nilai‑nilai yang dipilih adalah  \n\n- **Threshold τ = 0,5**.  Nilai ini dipilih karena seluruh nilai τ dalam rentang [0,45 – 0,70] berada dalam satu standard error dari nilai terbaik; dengan menggunakan “aturan one‑standard‑error” dipilih nilai netral 0,5 (​materi_pdina.pdf, hal 4).  \n\n- **n_min = 5**.  Nilai ini merupakan nilai terkecil yang menghasilkan konsistensi ≥ 0,85; pada tabel konsistensi terlihat bahwa pada n = 5 konsistensinya 0,857 (≥ 0,85), sehingga dipilih sebagai bukti minimum (​materi_pdina.pdf, hal 4).  ",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6681764587282384
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 7,
+                    "score": 0.6580511896144963
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena dirancang agar **ringan, transparan, dan dapat di‑optimasi dengan teknik‑teknik pembelajaran mesin modern**.  \n- Pada tahap estimasi, P‑DINA menggunakan **gradient‑descent + back‑propagation dengan banyak epoch** serta **Variational EM dengan update tertutup** (lihat materi_pdina.pdf, hal 7).  \n- Pendekatan ini menggantikan EM klasik yang biasanya lebih berat secara komputasi, sehingga cocok untuk aplikasi keputusan pendidikan yang memerlukan model yang cepat dan mudah dipahami (materi_pdina.pdf, hal 8).  \n\nJadi, P‑DINA memilih metode optimasi tersebut demi efisiensi, keterbukaan, dan kesesuaian dengan kebutuhan praktis, bukan menggunakan EM DINA klasik.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 7,
+                    "score": 0.6069189814555426
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.6055671892711891
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.5837600282541984
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": {
+          "source": "materi_pdina.pdf",
+          "pages_read": 8,
+          "chunks_stored": 79
+        },
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "Nilai‑nilai yang dipilih adalah  \n\n* **Threshold τ = 0,5** – dipilih dari pencarian nilai τ yang meminimalkan log‑loss pada prediksi DINA berlabel keras. Nilai mentah terbaik adalah τ = 0,65, tetapi semua nilai τ dalam rentang [0,45 – 0,70] berada dalam satu standar error dari nilai terbaik; maka dipilih nilai netral 0,5 menurut aturan *one‑standard‑error* ke arah 0,5. 【materi_pdina.pdf | hal 4】\n\n* **n_min = 5** – dipilih sebagai bukti minimum terkecil yang menghasilkan konsistensi diagnosis ≥ 0,85 pada prosedur split‑half (respons tiap siswa dibagi dua secara acak). Dari tabel konsistensi, nilai konsistensi mencapai 0,857 pada n = 5, sehingga dipilih n_min = 5. 【materi_pdina.pdf | hal 4】",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698924527363
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919802241898502
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena model ini diperkirakan dengan **variational EM**, bukan EM standar.  Variational EM memberikan **E‑step yang sangat kecil per siswa** (parameter tetap), sehingga model menjadi **lebih ringan, lebih transparan, dan lebih cocok untuk keputusan pendidikan**.  Selain itu, kalibrasi P‑DINA dengan variational EM terbukti jauh lebih baik (ECE 0,008 vs 0,036) dan menghasilkan parameter yang langsung dapat ditafsirkan (guess, slip, P(mastery) per konsep) dibandingkan pendekatan klasik atau model kompensatori lain【Source: materi_pdina.pdf | Page 1】, 【Source: materi_pdina.pdf | Page 8】, 【Source: materi_pdina.pdf | Page 5】.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.5837600282541984
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378532563438
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380338130199795
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 120,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": {
+          "source": "materi_pdina.pdf",
+          "pages_read": 8,
+          "chunks_stored": 63
+        },
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "**Nilai yang dipilih**\n\n- **Threshold τ = 0,5**  \n- **n_min = 5**  \n\n**Cara pemilihannya**\n\n- **τ** dipilih dengan menguji log‑loss pada prediksi DINA berlabel keras menggunakan data held‑out. Nilai mentah terbaik adalah 0,65, tetapi seluruh nilai τ dalam rentang **[0,45 – 0,70]** berada dalam satu standar error dari nilai terbaik. Dengan menerapkan *one‑standard‑error rule* ke arah nilai netral, dipilih τ = 0,5【Source: materi_pdina.pdf | Page: 4】.\n\n- **n_min** ditentukan sebagai ukuran respons terkecil yang menghasilkan konsistensi ≥ 0,85. Dari tabel konsistensi per “paruh” (n = 1, 2, 3, 4, 5, 6, 8) konsistensi mencapai 0,857 pada n = 5, sehingga n_min dipilih sebesar 5【Source: materi_pdina.pdf | Page: 4】.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6947241139992049
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919801714176696
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena ia diperkirakan dengan **variational EM** yang lebih ringan dan dapat dioptimasi lewat gradient‑descent/back‑propagation.  Variational EM memberikan perkiraan posterior yang efisien (E‑step kecil per siswa) sehingga model tetap “ringan, transparan, dan cocok untuk keputusan pendidikan”, sedangkan EM klasik biasanya memerlukan perhitungan eksak yang jauh lebih mahal dan kurang skalabel untuk data besar.  \n\n**Sumber:** materi_pdina.pdf, hal 1 – menyebutkan penggunaan variational EM; hal 7 – menjelaskan algoritma gradient descent + variational EM.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.5713222387275216
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 7,
+                    "score": 0.5682855669945067
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.538318026755058
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "E4": {
+    "title": "Experiment 4 - Chunk Overlap",
+    "param": "CHUNK_OVERLAP",
+    "runs": [
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 0
+        },
+        "ingest": {
+          "source": "materi_pdina.pdf",
+          "pages_read": 8,
+          "chunks_stored": 72
+        },
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "**Nilai yang dipilih**\n\n- **Threshold τ = 0,5**  \n- **n_min = 5**\n\n**Cara pemilihannya**\n\n- **τ** dipilih dari hasil pencarian nilai yang meminimalkan log‑loss pada prediksi DINA dengan label keras untuk data respons yang ditahan (held‑out). Nilai mentah terbaik adalah 0,65, namun semua nilai τ di antara 0,45‑0,70 berada dalam satu standar error dari nilai terbaik. Dengan menerapkan “one‑standard‑error rule” ke arah nilai netral, dipilih τ = 0,5. (sumber: *materi_pdina.pdf*, hal 4)\n\n- **n_min** ditentukan sebagai bukti minimum yang diperlukan agar diagnosis tetap konsisten. Respons tiap siswa dibagi dua secara acak, diagnosis dibuat terpisah, lalu diukur konsistensinya. Nilai n_min dipilih sebagai nilai terkecil yang menghasilkan konsistensi ≥ 0,85; pada tabel konsistensi, n = 5 memberikan konsistensi 0,857, sehingga n_min = 5. (sumber: *materi_pdina.pdf*, hal 4)",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698924527363
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919802241898502
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena model ini diperkirakan dengan **variational EM** yang memberikan beberapa keunggulan penting:\n\n* **Kalibrasi yang jauh lebih baik** – P‑DINA menghasilkan nilai ECE = 0,008 dibandingkan 0,036 pada pendekatan klasik, sehingga probabilitas mastery lebih dapat diandalkan【Source: materi_pdina.pdf | Page: 5】.  \n* **Update tertutup dan lebih efisien** – variational EM memungkinkan pembaruan parameter secara tertutup dalam sekitar 44 iterasi, sementara EM klasik biasanya memerlukan banyak epoch dan gradient descent yang lebih lambat【Source: materi_pdina.pdf | Page: 7】.  \n* **Mendukung prior higher‑order** – variational EM memudahkan penyertaan prior yang lebih kompleks pada tingkat konsep, sesuatu yang tidak mudah diakomodasi oleh EM DINA standar【Source: materi_pdina.pdf | Page: 1】.  \n\nDengan demikian, P‑DINA memilih variational EM karena memberikan estimasi yang lebih akurat, lebih cepat, dan dapat menangani prior yang lebih kaya dibandingkan EM DINA klasik.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.5707839990129848
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378532563438
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 7,
+                    "score": 0.5387748932779639
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380338130199795
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 20
+        },
+        "ingest": {
+          "source": "materi_pdina.pdf",
+          "pages_read": 8,
+          "chunks_stored": 79
+        },
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "Nilai‑nilai yang dipilih adalah  \n\n* **Threshold τ = 0,5** – dipilih dari hasil pencarian nilai τ yang meminimalkan log‑loss pada prediksi DINA berlabel keras untuk data held‑out. Nilai mentah terbaik adalah τ = 0,65, tetapi semua nilai τ dalam rentang **[0,45 – 0,70]** berada dalam satu standard error dari nilai terbaik. Karena itu dipilih nilai netral **0,5** dengan aturan “one‑standard‑error” ke arah nilai tengah. 【materi_pdina.pdf | Page 4】\n\n* **n_min = 5** – dipilih sebagai bukti minimum yang diperlukan agar diagnosis konsisten. Pada prosedur split‑half (respons tiap siswa dibagi dua secara acak) konsistensi dihitung untuk berbagai nilai n_min; nilai terkecil yang memberikan konsistensi **≥ 0,85** adalah **n_min = 5** (konsistensi = 0,857). 【materi_pdina.pdf | Page 4】\n\nJadi, τ dipilih lewat evaluasi log‑loss dengan pertimbangan satu standard error, sedangkan n_min dipilih lewat analisis konsistensi pada data split‑half, mengambil nilai terkecil yang memenuhi ambang konsistensi 0,85.",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698924527363
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919802241898502
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena model ini diperkirakan dengan **variational EM**, yang menghasilkan estimasi yang lebih ringan dan lebih transparan.  Dengan variational EM – E‑step yang kecil per siswa dan parameter yang tetap – P‑DINA menjadi “ringan, transparan, dan cocok untuk keputusan pendidikan” (materi_pdina.pdf, hal 8).  Selain itu, kalibrasi P‑DINA jauh lebih baik (ECE 0,008 vs 0,036) dan parameternya (guess, slip, P(mastery)) memiliki makna langsung, sehingga lebih dipertahankan dibandingkan EM klasik (materi_pdina.pdf, hal 5).",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.5837600282541984
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.5443378532563438
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5380338130199795
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "params": {
+          "temperature": 0.2,
+          "TOP_K": 4,
+          "CHUNK_SIZE": 100,
+          "CHUNK_OVERLAP": 40
+        },
+        "ingest": {
+          "source": "materi_pdina.pdf",
+          "pages_read": 8,
+          "chunks_stored": 85
+        },
+        "answers": [
+          {
+            "question": "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+            "runs": [
+              {
+                "answer": "**Nilai yang dipilih**\n\n- **Threshold τ = 0,5**  \n- **n_min = 5**  \n\n**Cara pemilihannya (berdasarkan materi_pdina.pdf, hal 4)**  \n\n1. **Pemilihan τ** – τ dipilih dari nilai yang meminimalkan log‑loss pada prediksi DINA dengan label keras untuk respons held‑out. Nilai mentah terbaik adalah τ = 0,65, namun semua nilai τ dalam rentang **[0,45 – 0,70]** berada dalam satu standar error dari nilai terbaik. Dengan menerapkan *one‑standard‑error rule* ke arah nilai netral, dipilih τ = 0,5.  \n\n2. **Pemilihan n_min** – n_min ditentukan sebagai bukti minimum yang diperlukan agar diagnosis konsisten. Pada prosedur split‑half (respons tiap siswa dibagi dua secara acak), konsistensi dihitung untuk berbagai nilai n. Nilai terkecil yang menghasilkan konsistensi **≥ 0,85** adalah **n = 5** (konsistensi = 0,857). Jadi n_min dipilih sebagai 5.  ",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 4,
+                    "score": 0.6593698924527363
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 5,
+                    "score": 0.5919802241898502
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "question": "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?",
+            "runs": [
+              {
+                "answer": "P‑DINA tidak memakai algoritma EM DINA klasik karena ia dirancang agar **ringan, transparan, dan cepat** untuk keputusan pendidikan.  \nAlih‑alih menggunakan EM standar yang memerlukan iterasi E‑step yang besar untuk semua siswa dan parameter, P‑DINA memperkirakan model dengan **variational EM** sehingga E‑step hanya kecil per siswa sementara parameter tetap (lihat materi_pdina.pdf, hal 1). Pendekatan ini memungkinkan penggunaan prior higher‑order dan mengurangi beban komputasi, sehingga kualitas estimasi tetap bergantung pada Q‑matrix dan asumsi DINA tanpa memerlukan proses EM klasik yang lebih berat.  \n\n*Source: materi_pdina.pdf, halaman 1 & 8.*",
+                "sources": [
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 8,
+                    "score": 0.6055672147426905
+                  },
+                  {
+                    "source": "materi_pdina.pdf",
+                    "page": 1,
+                    "score": 0.5837600282541984
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "pdf": "materi_pdina.pdf",
+    "questions": [
+      "Berapa nilai threshold τ dan n_min yang dipilih, dan bagaimana cara memilihnya?",
+      "Kenapa P-DINA tidak memakai algoritma EM DINA klasik?"
+    ],
+    "finished": "2026-11-29T11:07:48"
+  }
+}
